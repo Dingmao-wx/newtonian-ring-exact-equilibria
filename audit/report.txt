@@ -1,10 +1,10 @@
-Clean verification of the Newtonian ring count
+Clean verification of the all-mass bifurcation theorem and the first result
 
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
 Dependency polygonCharges at f076f618f7148f40d696fb35103c67d0d7645d7b
 mathlib at c44e0c8ee63ca166450922a373c7409c5d26b00b
-The nine Mathlib package revisions were checked. Their compiled libraries were reused.
-All imported Polygon modules and all local modules were rebuilt from source.
+The nine package revisions in the dependency manifest were checked. Compiled libraries were reused.
+All imported Polygon modules and all local modules were rebuilt in a fresh directory.
 Flags -j2 -DautoImplicit=false -DwarningAsError=true
 
 def RingCount.polar : ℝ → ℝ → RingCount.E :=
@@ -37,5 +37,50 @@ RingCount.exact_count (n : ℕ) (hn : 3 ≤ n) :
 'RingCount.polar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RingCount.description' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RingCount.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RingCount.H : (ℝ → ℝ) → ℝ → ℝ :=
+fun g r => r ^ 2 * g r / (1 - r ^ 3)
+def RingCount.profile : ℕ → ℝ → ℝ :=
+fun n => RingCount.H (Polygon.radial n (Real.pi / ↑n))
+def Polygon.radial : ℕ → ℝ → ℝ → ℝ :=
+fun n θ r => ∑ j ∈ Finset.range n, (Polygon.c n θ j - r) / (Polygon.D n θ r j * √(Polygon.D n θ r j))
+def Polygon.D : ℕ → ℝ → ℝ → ℕ → ℝ :=
+fun n θ r j => 1 + r ^ 2 - 2 * r * Polygon.c n θ j
+def Polygon.c : ℕ → ℝ → ℕ → ℝ :=
+fun n θ j => Real.cos (θ - Polygon.angle n j)
+def Polygon.apothem : ℕ → ℝ :=
+fun n => Real.cos (Real.pi / ↑n)
+def RingCount.phases : ℕ → ℝ → Prop :=
+fun n M =>
+  0 < M ∧
+    ∀ (m : ℝ),
+      0 < m →
+        (RingCount.critical n m).Finite ∧
+          (RingCount.critical n m).ncard = if m < M then 3 * n else if m = M then 4 * n else 5 * n
+RingCount.threshold_formula (n : ℕ) (hn : 3 ≤ n) :
+  ∃ p ∈ Set.Ioo 0 (Polygon.apothem n),
+    0 < RingCount.profile n p ∧
+      IsMaxOn (RingCount.profile n) (Set.Icc 0 (Polygon.apothem n)) p ∧
+        (∀ r ∈ Set.Icc 0 (Polygon.apothem n), RingCount.profile n r = RingCount.profile n p → r = p) ∧
+          RingCount.phases n (1 / RingCount.profile n p)
+RingCount.bifurcation (n : ℕ) (hn : 3 ≤ n) :
+  ∃! M,
+    0 < M ∧
+      ∀ (m : ℝ),
+        0 < m →
+          (RingCount.critical n m).Finite ∧
+            (RingCount.critical n m).ncard = if m < M then 3 * n else if m = M then 4 * n else 5 * n
+RingCount.large_mass_corollary (n : ℕ) (hn : 3 ≤ n) :
+  ∃ M, 0 < M ∧ ∀ (m : ℝ), M < m → (RingCount.critical n m).Finite ∧ (RingCount.critical n m).ncard = 5 * n
+'RingCount.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.shift_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.tilt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.no_three_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.level_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.A_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.midpoint_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.count_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.threshold_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.bifurcation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.large_mass_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Passed 11 axiom checks in a clean build of 32 modules.
+Passed 22 axiom checks in a clean build of 38 modules.

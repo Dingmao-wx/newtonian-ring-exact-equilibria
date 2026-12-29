@@ -1,4 +1,4 @@
-import RingCount.Count
+import RingCount.Bifurcation
 
 #print RingCount.polar
 #print RingCount.source
@@ -21,3 +21,25 @@ import RingCount.Count
 #print axioms RingCount.polar_iff
 #print axioms RingCount.description
 #print axioms RingCount.exact_count
+
+#print RingCount.H
+#print RingCount.profile
+#print Polygon.radial
+#print Polygon.D
+#print Polygon.c
+#print Polygon.apothem
+#print RingCount.phases
+#check RingCount.threshold_formula
+#check RingCount.bifurcation
+#check RingCount.large_mass_corollary
+#print axioms RingCount.weighted_step
+#print axioms RingCount.shift_propagates
+#print axioms RingCount.tilt_step
+#print axioms RingCount.no_three_H
+#print axioms RingCount.level_shapes
+#print axioms RingCount.A_all
+#print axioms RingCount.midpoint_roots
+#print axioms RingCount.count_level
+#print axioms RingCount.threshold_formula
+#print axioms RingCount.bifurcation
+#print axioms RingCount.large_mass_corollary

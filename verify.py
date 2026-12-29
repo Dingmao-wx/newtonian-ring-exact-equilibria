@@ -108,7 +108,8 @@ def main():
         built.add(mod)
         if mod == "Audit":
             checks = re.findall(r"^#print axioms (\S+)", code, re.M)
-            if "RingCount.exact_count" not in checks:
+            required = {"RingCount.bifurcation", "RingCount.threshold_formula", "RingCount.large_mass_corollary", "RingCount.exact_count"}
+            if not required.issubset(checks):
                 raise RuntimeError("No main theorem audit")
             for name in checks:
                 pattern = "'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]+)\]"
