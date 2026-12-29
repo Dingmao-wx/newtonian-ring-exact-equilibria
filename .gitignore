@@ -1,0 +1,8 @@
+/.lake/
+/deps/
+/tmp/
+*.olean
+*.ilean
+*.aux
+*.out
+*.log

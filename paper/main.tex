@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.12in,top=0.95in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{27,68,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Exact equilibrium counts for a Newtonian ring with a fixed quadratic term},
+ pdfauthor={},pdfcreator={}]{hyperref}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Newtonian rings with a fixed quadratic term}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries\color{ink} Exact equilibrium counts for a Newtonian ring\\[4pt]
+with a fixed quadratic term\par}
+\end{center}
+\begin{abstract}
+Place equal masses $m$ at the vertices of a regular unit $k$-gon and a unit mass
+at its center. For each $k\ge3$ we prove that the planar Newtonian potential
+augmented by $|x|^2/2$ has exactly $5k$ critical points for all sufficiently
+large $m$. This gives a matching upper count for the ring construction of
+Arustamyan et al. The exterior radial equation has exactly one solution in
+each direction for every $m>0$. In the disk, the count follows from the simple
+radial zero of the polygon alone and a separate estimate near the center.
+The theorem is formalized in Lean~4.
+\end{abstract}
+
+\section{The fixed-coefficient problem}
+For $k\ge3$, put $\alpha_j=2\pi j/k$ and $v_j=(\cos\alpha_j,\sin\alpha_j)$.
+All sums over $j$ run from $0$ to $k-1$. On $\R^2\setminus\{0,v_0,\dots,v_{k-1}\}$
+consider
+\begin{equation}\label{pot}
+ F_m(x)=\tfrac12|x|^2+\frac1{|x|}+m\sum_j\frac1{|x-v_j|},\qquad m>0 .
+\end{equation}
+
+\begin{theorem}\label{main}
+For each $k\ge3$ there exists $M_k>0$ such that for every $m>M_k$ the
+function $F_m$ has precisely $5k$ distinct critical points. Each vertex ray
+$\theta=\alpha_j$ contains one inside and one outside the unit circle.
+Each midpoint ray $\theta=\alpha_j+\pi/k$ contains two inside and one outside.
+\end{theorem}
+
+Theorem 3.2 of Arustamyan et al.~\cite{AC} gives a lower bound on the
+maximum for $n$ masses. For $n=k+1$ its ring argument produces $5k$ points
+by changes of sign. Those changes alone give no upper bound on the number
+of roots in an interval. Theorem~\ref{main} concerns this particular family
+and leaves the general maximum open.
+
+The normalization matters. Dividing \eqref{pot} by $m$ gives unit vertex
+masses and the same coefficient $\beta=1/m$ on $|x|^2/2$ and $1/|x|$.
+In the rotating ring of \cite[Sec.~2]{BN}, use the notation $M,\Delta,\Lambda$
+of that paper and substitute $x/M$ for position to obtain unit radius.
+Multiplication by $\Delta/M$ then gives the coefficient
+$\Delta/M^3=\beta+\Lambda/M^2>\beta$ on $|x|^2/2$.
+
+\head{Polar equations} Write $c_j=\cos(\theta-\alpha_j)$,
+$D_j=1+r^2-2rc_j$, and set
+\[
+ R_\theta(r)=\sum_j\frac{c_j-r}{D_j^{3/2}},\qquad
+ T_\theta(r)=\sum_j\frac{\sin(\theta-\alpha_j)}{D_j^{3/2}} .
+\]
+The radial and unit tangential components of the gradient are
+\begin{equation}\label{components}
+ f_\theta(r)=r-r^{-2}+mR_\theta(r),\qquad -mT_\theta(r).
+\end{equation}
+At $r=1$ every nonsingular point has $c_j<1$ for every $j$, so $f_\theta(1)<0$.
+
+\newpage
+\section{Counting the radial roots}
+
+We use three facts about the polygon alone. Section~\ref{pure} gives their
+proofs. Write $A=0$ and $B=\pi/k$ for the two representative angles.
+
+\begin{lemma}\label{input}
+For $0<r<1$, $T_\theta(r)=0$ exactly when $\sin(k\theta)=0$.
+On the same interval $R_A>0$, while $R_B$ has exactly one zero $\rho$,
+with $R_B'(\rho)<0$.
+\end{lemma}
+
+Since $T_\theta(1/r)=r^3T_\theta(r)$, the angular condition also holds
+for $r>1$. It leaves precisely the two sets of rays in Theorem~\ref{main}.
+The sums are invariant under $\theta\mapsto\theta+2\pi/k$ by reindexing.
+
+\begin{proposition}\label{outside}
+For every $m>0$ and every $\theta$, $f_\theta$ has exactly one zero in $(1,\infty)$.
+\end{proposition}
+\begin{proof}
+For $r>1$ the equation is $J_\theta(r)=1/m$, where
+\[
+ J_\theta(r)=\frac{-r^2 R_\theta(r)}{r^3-1}
+ =\sum_j\frac{r-c_j}{r-1}\frac{r^2}{r^2+r+1}D_j^{-3/2}.
+\]
+The first factor in each summand is positive and nonincreasing. The product
+of the last two has logarithmic derivative
+\[
+ \frac{r+2}{r(r^2+r+1)}-\frac{3(r-c_j)}{D_j}
+ <\frac1r-\frac3{r+1}<0 ,
+\]
+since $(r+1)(r-c_j)-D_j=(r-1)(1+c_j)\ge0$.
+Thus $J_\theta$ strictly decreases. It tends to zero at infinity and diverges
+at $1^+$, as any term with $c_j<1$ shows. Continuity finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Lemma~\ref{input}]
+The sums of the first two nonconstant Fourier modes vanish because $k\ge3$.
+Hence $\sum c_j=0$, $\sum c_j^2=k/2$, and
+\[
+ R_\theta(0)=0,\qquad R_\theta'(0)=\sum_j(3c_j^2-1)=k/2.
+\]
+For each of $A,B$, choose $\delta>0$ small enough that $R_\theta$ strictly
+increases on $[0,\delta]$. Then $f_\theta$ strictly increases on $(0,\delta]$
+from $-\infty$ to a positive value for large $m$. This gives exactly one root.
+
+On $A$, the $j=0$ term of $R_A$ is $(1-r)^{-2}$ and all others stay bounded
+at $1^-$. Thus $R_A$ has positive infimum on $[\delta,1)$ by Lemma~\ref{input}
+and compactness away from $1$. For large $m$, $f_A>0$ throughout this interval.
+
+On $B$, $R_B$ is positive before $\rho$ and negative after it. There is no
+root of $f_B$ on $[\rho,1)$. Put $H(r)=r^2R_B(r)/(1-r^3)$. Then $H(\rho)=0$
+and $H'(\rho)<0$. Choose $0<b<\rho$ so that $H$ strictly decreases on
+$[b,\rho]$, and choose the preceding $\delta<b$. For $1/m$ smaller than the
+positive minimum of $H$ on $[\delta,b]$, the equation $H=1/m$ gives exactly
+one further root, in $(b,\rho)$.
+
+Take the maximum of the finitely many mass thresholds. With
+Proposition~\ref{outside}, the $k$ rays of each type contribute $2k+3k$
+distinct points since positive rays of different arguments are disjoint.
+\end{proof}
+
+\newpage
+\section{The pure polygon estimates}\label{pure}
+For completeness we derive Lemma~\ref{input}. We use the Poisson kernel
+method of \cite{Bil} and the weighted radial derivative and integral
+comparison of \cite{Poly}, specialized here to the inverse distance. The
+power series argument on the next page gives a short way to check the
+required hyperbolic inequality.
+
+\subsection{Angles and vertex rays}
+Let $G_\theta(x)=\sum_j(x-c_j)^{-1}$ for $x>1$. For $u>0$,
+\begin{equation}\label{G}
+ G_\theta(\cosh u)=\frac{k}{\sinh u}
+ \frac{\sinh(ku)}{\cosh(ku)-\cos(k\theta)} .
+\end{equation}
+Indeed, expand $\sinh u/(\cosh u-\cos t)$ as
+$1+2\sum_{\ell\ge1}e^{-\ell u}\cos(\ell t)$ and sum at $t=\theta-\alpha_j$.
+Only multiples of $k$ survive, giving \eqref{G} by the same expansion.
+
+The sign of $-\partial_\theta G_\theta(x)$ is the sign of $\sin(k\theta)$,
+including equality. This derivative with the minus sign is
+$\sum_j\sin(\theta-\alpha_j)/(x-c_j)^2$. Substitute
+$x=(1+r^2+t^2)/(2r)>1$ for $0<r<1$ and divide by $(2r)^2$.
+Integration over $t\in\R$ gives $(\pi/2)T_\theta(r)$ since
+$\int_{\R}(D+t^2)^{-2}\dd t=\pi/(2D^{3/2})$. The strict sign is preserved.
+
+For $r=e^{-u}$, substituting $\theta=0$ in \eqref{G} gives
+\[
+ 2r\sum_j\frac{c_j-r}{D_j}
+ =\sinh u\,G_0(\cosh u)-k=k\bigl(\coth(ku/2)-1\bigr)>0 .
+\]
+Here $D_j-(1-r^2)=-2r(c_j-r)$. Multiplication of each summand by
+$D_j^{-1/2}$ therefore gives at least its value multiplied by
+$(1-r^2)^{-1/2}$, for either sign. This proves $R_A>0$.
+
+\subsection{A differential identity on the midpoint ray}
+Now fix $\theta=B$ and abbreviate $G=G_B$. Put $P(x)=\sum_j(x-c_j)^{-1/2}$,
+$V(r)=\sum_jD_j^{-1/2}$ and
+\[
+ W(u)=e^{-u}\frac{\dd}{\dd u}\bigl(e^{u/2}P(\cosh u)\bigr)
+      =-\sqrt{2}\,r^2 R_B(r),\qquad r=e^{-u}.
+\]
+The latter equality follows from $e^{u/2}P(\cosh u)=\sqrt{2}\,V(r)$ and
+$V'=R_B$. Differentiation gives $W'(u)=e^{-u/2}(LP)(\cosh u)$, with
+\[
+ L=(x^2-1)\partial_x^2+x\partial_x-\tfrac14,\qquad
+ (LP)(x)=\frac1\pi\int_0^\infty Q(x+t)\frac{\dd t}{\sqrt t},
+ \qquad Q(x)=\bigl((x^2-1)G'(x)\bigr)' .
+\]
+To verify the integral identity, a single cosine $c$ contributes
+$2c/(x-c)^2+2(c^2-1)/(x-c)^3$ to $Q$. The integral maps this to
+$c/(x-c)^{3/2}+3(c^2-1)/(4(x-c)^{5/2})$, exactly $L(x-c)^{-1/2}$.
+The two constants follow by $t=(x-c)\tan^2 z$, $0<z<\pi/2$.
+The integrals converge absolutely for $x>1$.
+
+\newpage
+\subsection{Sign propagation and the simple zero}
+Write $s=\sinh u$, $d=\cosh u$ and $h=\tanh(ku/2)$. By \eqref{G},
+$G(d)=kh/s$. Using $\partial_x=s^{-1}\partial_u$ at $x=d$ gives
+\begin{equation}\label{fac}
+ \frac{Q(d)}k=\frac{h''}s+\frac{h-sdh'}{s^3}
+ =a(u)(b(u)-1),\qquad
+ a=\frac{-h''}s,\qquad b=\frac{h-sdh'}{-h''s^2}.
+\end{equation}
+Since $-h''=k^2 h/(1+\cosh(ku))$, the function $a$ is positive and
+strictly decreasing. Indeed $h/u$ decreases by strict concavity and $u/s$
+also decreases. Using $h'/h=k/\sinh(ku)$ yields
+\[
+ b(u)=\frac{u\coth(ku/2)}{k^2}\,
+       \frac{\sinh(ku)-(k/2)\sinh(2u)}{u\sinh^2 u}.
+\]
+Both factors are positive and strictly increasing. For the first, differentiate
+$z\coth z$ and use $\sinh(2z)>2z$ for $z>0$. For the second, expand numerator
+and denominator in powers $u^{2j+1}$, $j\ge1$. The coefficients are positive
+and their ratios are
+\[
+ \frac{2k}{2j+1}\bigl((k^2/4)^j-1\bigr).
+\]
+These increase strictly, since for $q=k^2/4>1$ the averages
+$(q^j-1)/(j(q-1))$ increase, as does $j/(2j+1)$. For clarity, if
+$N=\sum n_j u^{2j+1}$ and $D=\sum d_j u^{2j+1}$ are the two series, then
+\[
+ N'D-ND'=\sum_{i>j}2(i-j)(n_i d_j-n_j d_i)u^{2i+2j+1}>0 .
+\]
+The series are entire, so this pairing is valid.
+
+By \eqref{fac}, if $1<x<y$ and $Q(y)\le0$, then $Q(x)<Q(y)$. We claim
+\begin{equation}\label{sign}
+ 1<x<y,\qquad (LP)(x)\ge0\quad\Longrightarrow\quad (LP)(y)>0 .
+\end{equation}
+If $Q(y)\ge0$ then $Q$ is strictly positive to its right. Otherwise the
+negative part $\max(-Q,0)$ is nonincreasing and strictly decreases wherever
+positive. Its weighted integral at $y$ is strictly smaller than at $x$,
+by comparing the integrands at equal $t$ near zero and elsewhere.
+The positive part vanishes up to $y$ and its integral can only increase,
+since at $z>y$ the weight changes from $(z-x)^{-1/2}$ to $(z-y)^{-1/2}$.
+Subtracting proves \eqref{sign}.
+
+Consequently if $W'(u)\ge0$ then $W'(v)>0$ for $v>u$. But $W$ is negative
+for large $u$ by the center derivative computed in Section~2. Every zero of
+$W$ must therefore have strictly negative derivative. Two zeros would force
+$W'$ to vanish between them and hence to be positive at the second, a
+contradiction. Since $R_B$ is positive near zero and $R_B(1)<0$, there is
+one zero $\rho$. At it $W'(-\log\rho)=\sqrt2\,\rho^3R_B'(\rho)<0$.
+This completes the proof of Lemma~\ref{input}.
+
+\newpage
+\section{Formal verification}
+The Lean theorem uses $n$ for the number $k$ of vertices. Its statement
+in the namespace \code{RingCount} is
+\begin{quote}\small
+\code{exact\_count} $(n:\mathbb N)$ $(h_n:3\le n)$\\[3pt]
+$\displaystyle\quad\exists M:\R,\quad 0<M\ \land\
+  \forall m:\R,\quad M<m\ \longrightarrow$\\[2pt]
+$\displaystyle\qquad (\code{critical}\ n\ m).\code{Finite}\ \land\
+  (\code{critical}\ n\ m).\code{ncard}=5n.$
+\end{quote}
+The space is a pair of real coordinates. The function \code{ds} is the
+sum of the squares of the two coordinate differences. Thus all distances
+in the potential are Euclidean. The product norm on the coordinate space
+induces the same differentiability notion as the Euclidean norm. The
+predicate \code{regular} excludes all sources, and \code{critical} requires
+a zero Fr\'echet derivative at the point. The predicate is meaningful
+independently of the convention for division by zero.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declarations in \code{RingCount}\\
+\midrule
+Potential and gradient & \code{potential}, \code{gradient}, \code{components}\\
+Angular reduction & \code{all\_angles}, \code{no\_circle}, \code{polar\_iff}\\
+Simple zero and local roots & \code{slope}, \code{start}, \code{falling}\\
+Interior counts & \code{inside\_one}, \code{inside\_two}, \code{A\_inner}, \code{B\_inner}\\
+Exterior monotonicity and count & \code{J\_dec}, \code{exterior}\\
+Distinctness and total & \code{inject}, \code{description}, \code{exact\_count}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal argument imports the proved results \code{angular\_zero\_iff},
+\code{vertex\_pos}, \code{one\_radius} and \code{W\_sign} from the
+\code{Polygon} library~\cite{Poly}. The library proves the hyperbolic
+inequality by differentiation. Section~3 gives an alternative series
+argument. For Proposition~\ref{outside} the formal proof factors each
+summand further, using the decrease of $r/(r^2+ar+1)$ for $a=1,2$ and the
+increase of $D_j/(r+1)^2$ on $r>1$. It uses finite bracketing radii.
+The verification covers the mathematical statements through the imported
+and local proofs. These alternative derivations need not coincide line by line.
+
+\head{Reproduction} Run \code{python verify.py} in the accompanying project
+with Lean 4.19.0. The script builds the polygon modules and the present proof
+in a fresh directory, using compiled mathlib dependencies. The axiom report
+for the main theorem contains only \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. OpenAI Codex assisted with the analysis, formalization
+and preparation of this manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{AC} N. Arustamyan, C. Cox, E. Lundberg, S. Perry and Z. Rosen,
+On the number of equilibria balancing Newtonian point masses with a central force,
+\emph{J. Math. Phys.} \textbf{62} (2021), 112901.
+\href{https://arxiv.org/abs/2106.11416}{arXiv:2106.11416}.
+\bibitem{Bil} M. Bilogliadov, Equilibria of Riesz potentials generated by point
+charges at the roots of unity, \emph{Comput. Methods Funct. Theory}
+\textbf{15} (2015), 471--491.
+\href{https://doi.org/10.1007/s40315-015-0115-1}{doi:10.1007/s40315-015-0115-1}.
+\bibitem{BN} Z. Boureghda, M. C. Mart\'inez-Belda and J. F. Navarro,
+Analysis of the geometry of the zero-velocity curves in the $N$-body ring
+problem depending on the mass ratio parameter, \emph{Eur. Phys. J. Plus}
+\textbf{139} (2024), 69.
+\href{https://doi.org/10.1140/epjp/s13360-024-04855-3}{doi:10.1140/epjp/s13360-024-04855-3}.
+\bibitem{Poly} \emph{Critical points of the Riesz potential of a regular polygon},
+anonymous manuscript and Lean library, 2026.
+\href{https://api.github.com/repositories/1513636235}{GitHub repository 1513636235},
+commit \code{f076f618f7148f40d696fb35103c67d0d7645d7b}.
+\end{thebibliography}
+\end{document}

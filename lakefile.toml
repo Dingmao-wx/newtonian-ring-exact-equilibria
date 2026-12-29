@@ -1,0 +1,16 @@
+name = "newtonianRing"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "polygonCharges"
+path = "deps/polygonCharges"
+
+[[lean_lib]]
+name = "RingCount"
+
+[[lean_lib]]
+name = "Audit"

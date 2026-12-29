@@ -1,0 +1,41 @@
+Clean verification of the Newtonian ring count
+
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Dependency polygonCharges at f076f618f7148f40d696fb35103c67d0d7645d7b
+mathlib at c44e0c8ee63ca166450922a373c7409c5d26b00b
+The nine Mathlib package revisions were checked. Their compiled libraries were reused.
+All imported Polygon modules and all local modules were rebuilt from source.
+Flags -j2 -DautoImplicit=false -DwarningAsError=true
+
+def RingCount.polar : ℝ → ℝ → RingCount.E :=
+fun θ r => (r * Real.cos θ, r * Real.sin θ)
+def RingCount.source : ℕ → ℕ → RingCount.E :=
+fun n j => RingCount.polar (Polygon.angle n j) 1
+def Polygon.angle : ℕ → ℕ → ℝ :=
+fun n j => 2 * Real.pi * ↑j / ↑n
+def RingCount.ds : RingCount.E → RingCount.E → ℝ :=
+fun q p => (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2
+def RingCount.kernel : RingCount.E → RingCount.E → ℝ :=
+fun q p => 1 / √(RingCount.ds q p)
+def RingCount.potential : ℕ → ℝ → RingCount.E → ℝ :=
+fun n m p =>
+  1 / 2 * RingCount.ds 0 p + RingCount.kernel 0 p + m * ∑ j ∈ Finset.range n, RingCount.kernel (RingCount.source n j) p
+def RingCount.regular : ℕ → RingCount.E → Prop :=
+fun n p => p ≠ 0 ∧ ∀ j < n, p ≠ RingCount.source n j
+def RingCount.critical : ℕ → ℝ → Set RingCount.E :=
+fun n m => {p | RingCount.regular n p ∧ HasFDerivAt (RingCount.potential n m) 0 p}
+RingCount.exact_count (n : ℕ) (hn : 3 ≤ n) :
+  ∃ M, 0 < M ∧ ∀ (m : ℝ), M < m → (RingCount.critical n m).Finite ∧ (RingCount.critical n m).ncard = 5 * n
+'Polygon.one_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.angular_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.W_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.vertex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.A_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.B_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.polar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCount.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed 11 axiom checks in a clean build of 32 modules.
